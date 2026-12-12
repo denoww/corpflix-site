@@ -207,6 +207,21 @@ frase ruim **e** com a frase honesta equivalente — guard que reprova texto hon
 todo mundo aprende a ignorar.
 
 
+### Notas que viviam em comentário no HTML (saíram em 12/12/2026)
+
+⛔ Nota interna não vai em comentário de HTML: o visitante lê no "ver código-fonte". Escreva aqui
+(o `_config.yml` exclui este arquivo do site), lembrando que o repositório é público.
+
+- **Alerta de TV fora do ar** vai para o nosso time, não para o cliente: escreva "a gente é avisada",
+  nunca "você recebe o alerta".
+- **TV tocando** (`tv/tv-demo.*`): réplica do layout-2 do player. Só entra o que o player faz; cotação
+  sem número, de propósito.
+- **Painel de sinal**: a legenda é obrigatória. Sem ela os nomes parecem telas reais de clientes.
+- **Link do WhatsApp no rodapé**: o texto pré-preenchido é próprio porque é o único sinal de origem
+  que chega na conversa.
+- **GA4**: sinais de anúncio ficam `denied`; só `analytics_storage` é `granted`, com opt-out em
+  `/privacidade`. O listener de `wa.me` é delegado no `document` e envia só o hostname do referrer.
+
 ### ⚠️ Não-feature entregue: a regra sai no MESMO dia
 
 O guard existe para impedir que a copy prometa o que não existe. No dia em que a coisa passa

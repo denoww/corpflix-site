@@ -29,10 +29,6 @@
 <meta name="twitter:description" content="Comunicação interna no refeitório e no corredor. O RH manda, a gente publica e vigia a tela." />
 <meta name="twitter:image" content="https://www.corpflix.com.br/assets/og.jpg" />
 
-<!-- ⚠️ Sem Google Fonts e sem analytics, de propósito. A pilha de fonte começa em
-     -apple-system/BlinkMacSystemFont, que resolvem antes de chegar em 'Inter' — o CSS
-     de terceiro seria render-blocking por uma fonte quase nunca usada, e entregaria o
-     IP de cada visitante a um terceiro (a /privacidade promete que isso não acontece). -->
 <link rel="stylesheet" href="/tv/tv-demo.css" />
 <style>
 /* =========================================================================
@@ -295,21 +291,6 @@ details p{margin:14px 0 0;color:var(--tinta-2);max-width:70ch}
   .card{padding:24px}
 }
 </style>
-<!-- ═══ MEDIÇÃO — GA4 (propriedade "corpflix.com.br") ══════════════════════════
-     Existe por um motivo só: o lead deste site é um CLIQUE PARA FORA (wa.me), e
-     sem isso não dá pra saber se o blog e as páginas novas trazem cliente. Ver o
-     evento `contato_whatsapp` mais abaixo.
-
-     ⚠️ NENHUM SINAL DE ANÚNCIO. `ad_storage`/`ad_user_data`/`ad_personalization`
-     nascem `denied` e `allow_google_signals:false` — este site não faz
-     remarketing, não constrói público e não cruza o visitante com o Google Ads.
-     `analytics_storage` fica `granted` porque medir audiência em 1ª parte é o
-     objetivo declarado, está descrito em /privacidade e tem opt-out real logo
-     abaixo. Ligar tudo `denied` sem banner deixaria só ping sem cookie: a página
-     ficaria "conforme" e o dado, inútil — o pior dos dois mundos.
-
-     O listener é DELEGADO no document de propósito: pega os 7 CTAs de hoje e os
-     das páginas que ainda vão nascer, sem tocar em nenhum <a>. ═══════════════ -->
 <script>
   // Opt-out de verdade: o botão em /privacidade grava esta chave. Precisa vir
   // ANTES do gtag.js, senão a primeira medição já saiu.
@@ -336,10 +317,6 @@ details p{margin:14px 0 0;color:var(--tinta-2);max-width:70ch}
     gtag('event', 'contato_whatsapp', {
       pagina: location.pathname,
       cta: a.className || 'sem-classe',
-      // De ONDE veio quem clicou. Medido em 17-18/09/2026: metade das sessoes
-      // deste site vem de chatgpt.com e 5% do Google, mas o lead sai por wa.me e
-      // o clique e o lead nunca se cruzavam. So o HOSTNAME: a URL inteira do
-      // referrer pode carregar termo de busca, que e dado de quem visita.
       origem: (function () {
         try { return document.referrer ? new URL(document.referrer).hostname : '(direto)'; }
         catch (e) { return '(desconhecido)'; }
@@ -352,23 +329,6 @@ details p{margin:14px 0 0;color:var(--tinta-2);max-width:70ch}
 </head>
 <body>
 
-<!-- ═══════════════════════════════════════════════════════════════════════════
-     ⛔ NÃO PROMETER nesta página (conferido no ERP em app/services/publicidade/ e
-     app/models/publicidade/, 2026-09-11 — não existe no sistema):
-       • vetar categoria ou anunciante (não há entidade de anunciante nem trava);
-       • relatório / prova de veiculação / contagem de exibições (a coluna
-         `exibidos` existe e nada no backend a incrementa);
-       • cobrança, boleto ou repasse de anunciante; preço por exibição (o
-         R$ 0,025 é conta do Angular, não persiste);
-       • "você mesmo publica pelo celular/painel" — o módulo é gateado
-         (`Publicidade.bloqueado_ao?`) e quem publica é o nosso time:
-         escreva "você manda, a gente publica";
-       • aniversariantes ou comunicado do ERP indo AUTOMÁTICO para a TV;
-       • número de disponibilidade, "nunca falha", "garantimos";
-       • prova social inventada (depoimento, nº de clientes, nota) e concorrente pelo nome.
-     O alerta de TV fora do ar vai para o NOSSO time (Slack #tvs-admin), não para
-     o cliente — escreva "a gente é avisada", nunca "você recebe o alerta".
-     ═══════════════════════════════════════════════════════════════════════════ -->
 
 <nav class="nav" aria-label="Navegação principal">
   <div class="nav-in">
@@ -404,9 +364,6 @@ details p{margin:14px 0 0;color:var(--tinta-2);max-width:70ch}
       <p class="publico">RH · comunicação interna · indústria</p>
     </div>
     <div class="tvd-bloco rev">
-      <!-- A TV tocando (tv/tv-demo.css + tv/tv-demo.js): réplica do layout-2 do player
-           real. Só entra o que o player faz — corte seco, spinner, zoom, card de notícia
-           com QR, manchete do rodapé trocando. Cotação sem número de propósito. -->
       <figure class="tela">
         <div class="tvdemo" role="img" aria-label="Exemplo ilustrativo de uma TV do Corpflix tocando na copa de uma empresa: barra lateral com data, hora, clima e cotações; no centro, recados do RH e da segurança do trabalho se revezando com notícias; no rodapé, a manchete do momento.">
           <div class="tvd-tela">
@@ -457,8 +414,6 @@ details p{margin:14px 0 0;color:var(--tinta-2);max-width:70ch}
     <h2>Tela apagada é <span class="g">dinheiro parado</span>.</h2>
     <p class="lead">Uma TV desligada na parede não avisa ninguém — e quem percebe primeiro costuma ser quem está esperando. A do Corpflix avisa a gente.</p>
 
-    <!-- Peça viva: o painel de sinal em HTML/CSS. ⚠️ Legenda obrigatória — sem ela os
-         nomes abaixo leem como telas reais de cliente, e a casa não fabrica prova social. -->
     <figure class="vigia rev" role="img" aria-label="Exemplo ilustrativo do painel de sinal: três telas no ar mandando sinal a cada três segundos e uma fora do ar há mais de uma hora, com alerta enviado ao time.">
       <div class="vigia-lin"><span class="ponto"></span><span><b>Recepção</b><small>Clínica · horizontal</small></span><span class="vigia-st" data-sinal="1">sinal há 1 s</span></div>
       <div class="vigia-lin"><span class="ponto"></span><span><b>Refeitório</b><small>Empresa · horizontal</small></span><span class="vigia-st" data-sinal="2">sinal há 2 s</span></div>
@@ -552,8 +507,6 @@ details p{margin:14px 0 0;color:var(--tinta-2);max-width:70ch}
     <a class="marca" href="/"><img src="/assets/wordmark.png" alt="Corpflix" width="608" height="119" loading="lazy" decoding="async" /></a>
     <p style="margin:0;max-width:56ch">Mídia indoor gerenciada: a gente instala o player na TV, publica o que você mandar e vigia a tela. Um produto do Seu Condomínio.</p>
     <div class="links">
-      <!-- Prefill próprio no rodapé: o texto é o único sinal de origem que atravessa o
-           WhatsApp (querystring não é repassada) e chega como a primeira mensagem. -->
       <a href="https://wa.me/556293043053?text=Ol%C3%A1%21%20Vim%20pelo%20rodap%C3%A9%20do%20site%20do%20Corpflix%20e%20quero%20saber%20mais.">WhatsApp</a>
       <a href="/comercio">TV para comércio e sala de espera</a>
       <a href="/corporativa">TV corporativa para empresas</a>
