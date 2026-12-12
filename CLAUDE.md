@@ -219,6 +219,8 @@ todo mundo aprende a ignorar.
 - **Painel de sinal**: a legenda é obrigatória. Sem ela os nomes parecem telas reais de clientes.
 - **Link do WhatsApp no rodapé**: o texto pré-preenchido é próprio porque é o único sinal de origem
   que chega na conversa.
+- **`entrar.html`**: o `meta refresh` espera 1s de propósito. O `location.replace` roda antes e não
+  empilha histórico; sem isso o "voltar" prende o visitante num loop. O JS lê o `href` do `#ir`.
 - **GA4**: sinais de anúncio ficam `denied`; só `analytics_storage` é `granted`, com opt-out em
   `/privacidade`. O listener de `wa.me` é delegado no `document` e envia só o hostname do referrer.
 
