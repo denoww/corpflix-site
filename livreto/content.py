@@ -192,8 +192,9 @@ TELA = [
      "Cada tela mostra a previsão da cidade onde está, não da capital.", ""),
     ("Cotações do dia",
      "Dólar, euro, bitcoin, Ibovespa e Nasdaq na tela, atualizados sozinhos.", ""),
-    ("Sete layouts",
-     "Tela cheia ou com barras de informação — e três formatos verticais, para a TV em pé.", ""),
+    ("Sete layouts e tela dividida",
+     "Tela cheia, com barras ou em pé — ou dividida em até quatro partes: vídeo numa, "
+     "imagens ou notícias nas outras.", ""),
     ("Seis resoluções",
      "Do painel em alta definição ao monitor mais antigo, na horizontal ou girado.", ""),
     ("Agenda de ligar e desligar",

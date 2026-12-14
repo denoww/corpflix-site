@@ -18,6 +18,7 @@ de papel rasgado, TV que apagou e ninguém percebeu por dias.
 - Cada TV, ambiente ou unidade pode ter uma programação diferente, e a equipe programa a rede inteira de um lugar só.
 - Entre as peças, a tela pode mostrar notícias de oito veículos em dezenove categorias, a previsão do tempo da cidade e cotações de dólar, euro, bitcoin, Ibovespa e Nasdaq.
 - Existem sete layouts, três deles para TV montada na vertical, e seis resoluções.
+- A tela pode se dividir em duas, três ou quatro partes; o arranjo recomendado é vídeo numa parte e imagens ou notícias nas outras.
 - A TV pode ter agenda de ligar e desligar por dia da semana.
 - Cada TV avisa o servidor a cada três segundos que está no ar.
 - Tela fora do ar por mais de uma hora vira alerta para a equipe, e sai um resumo diário de quem caiu e quem voltou.
